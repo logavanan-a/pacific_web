@@ -1,0 +1,122 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.card {
+  display: grid;
+  gap: 12px;
+  padding: 20px;
+  border: 1px dashed #d6cfc5;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.codeBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #171717;
+  color: #ffc477;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.copyBtn {
+  padding: 6px 14px;
+  border: 1px solid #d9d5cf;
+  border-radius: 999px;
+  background: #faf9f7;
+  color: #171717;
+  font: 600 12px var(--sans);
+  cursor: pointer;
+  transition: border-color .15s ease, background-color .15s ease, color .15s ease;
+}
+
+.copyBtn:hover {
+  border-color: #a65308;
+  background: #fff4e8;
+  color: #934600;
+}
+
+.valueText {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  color: #171717;
+  letter-spacing: -0.01em;
+}
+
+.desc {
+  margin: 0;
+  font-size: 13.5px;
+  color: #5e5a54;
+  line-height: 1.45;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #efece8;
+}
+
+.meta span {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #faf9f7;
+  border: 1px solid #ebe6df;
+  font-size: 11.5px;
+  color: #464340;
+  font-weight: 500;
+}
+
+.noteCard {
+  padding: 16px 20px;
+  border: 1px solid #e4e0d8;
+  border-radius: 12px;
+  background: #faf9f7;
+  font-size: 13px;
+  color: #5e5a54;
+}
+
+.noteCard a {
+  color: #a65308;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.empty {
+  margin: 0;
+  padding: 28px 20px;
+  border: 1px solid #e4e0d8;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #6b6863;
+  font-size: 13.5px;
+  text-align: center;
+}
+
+@media (max-width: 960px) {
+  .grid { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+}
+
+@media (max-width: 560px) {
+  .grid { grid-template-columns: 1fr; gap: 12px; }
+  .card { padding: 16px; }
+  .cardTop { flex-wrap: wrap; }
+  .valueText { font-size: 18px; }
+  .noteCard, .empty { padding: 14px 16px; }
+}

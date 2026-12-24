@@ -1,0 +1,241 @@
+.section {
+  width: min(1240px, 100%);
+  margin: 56px auto 0;
+  padding-top: 32px;
+  border-top: 1px solid #e5e7eb;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.heading {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #171717;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.viewAllBtn {
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  background: #171717;
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.viewAllBtn:hover {
+  transform: translateX(2px);
+  background: #2f2f2f;
+}
+
+.viewAllBtn svg {
+  display: block;
+}
+
+.railWrap {
+  position: relative;
+}
+
+.rail {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  padding-bottom: 4px;
+}
+
+.rail::-webkit-scrollbar {
+  display: none;
+}
+
+.card {
+  flex: 0 0 calc((100% - 54px) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mediaWrap {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border-radius: 10px;
+  background: #f3f1ed;
+  overflow: hidden;
+}
+
+.mediaWrap img {
+  object-fit: cover;
+  object-position: center 12%;
+  transition: transform 0.35s ease;
+}
+
+.card:hover .mediaWrap img {
+  transform: scale(1.03);
+}
+
+.badgeOff {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, #dc2626 0%, #ef4444 75%, rgba(239, 68, 68, 0) 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 14px 5px 10px;
+  text-transform: uppercase;
+}
+
+.badgeNew {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  z-index: 2;
+  background: linear-gradient(90deg, #15803d 0%, #16a34a 75%, rgba(22, 163, 74, 0) 100%);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 5px 18px 5px 10px;
+  text-transform: uppercase;
+}
+
+.heartBtn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 0;
+  background: rgba(255, 255, 255, 0.94);
+  color: #171717;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+
+.heartBtn:hover {
+  transform: scale(1.08);
+}
+
+.heartActive {
+  color: #e11d48;
+}
+
+.info {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  text-decoration: none;
+  color: inherit;
+  min-width: 0;
+}
+
+.sku {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+.name {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: #171717;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.priceRow {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 2px;
+  font-size: 13.5px;
+}
+
+.mrp {
+  color: #9ca3af;
+  text-decoration: line-through;
+  font-size: 12.5px;
+}
+
+.price {
+  font-weight: 700;
+  color: #171717;
+}
+
+.navBtn {
+  position: absolute;
+  top: 40%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid #e5e7eb;
+  background: #ffffff;
+  color: #171717;
+  font-size: 20px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+.navBtn:hover {
+  background: #f9fafb;
+}
+
+.navPrev {
+  left: -19px;
+}
+
+.navNext {
+  right: -19px;
+}
+
+@media (max-width: 960px) {
+  .card {
+    flex: 0 0 calc((100% - 14px) / 2);
+  }
+
+  .rail {
+    gap: 14px;
+  }
+
+  .navBtn {
+    display: none;
+  }
+}

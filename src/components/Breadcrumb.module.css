@@ -1,0 +1,32 @@
+.breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  color: #77716a;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.breadcrumb a {
+  color: #5c5752;
+  text-decoration: none;
+}
+
+.breadcrumb a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumb [aria-current="page"] {
+  overflow: hidden;
+  color: #302d2a;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .breadcrumb { gap: 6px; font-size: 12px; }
+  .breadcrumb [aria-current="page"] { max-width: 60vw; }
+}

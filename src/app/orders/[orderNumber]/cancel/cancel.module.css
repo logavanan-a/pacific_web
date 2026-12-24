@@ -1,0 +1,384 @@
+.page {
+  min-height: 100vh;
+  background: var(--page);
+  padding: 126px clamp(18px, 4vw, 56px) 90px;
+  color: var(--ink);
+}
+
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+.breadcrumb {
+  margin-bottom: 18px;
+}
+
+.stateBox {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 4px;
+  padding: 48px 24px;
+  text-align: center;
+  color: #52525b;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: #171717;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 16px;
+  align-items: start;
+}
+
+.stepsCol {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stepCard {
+  background: #ffffff;
+  border: 1px solid #e4e0d8;
+  border-radius: 16px;
+  box-shadow: 0 18px 36px -28px rgba(30, 20, 10, 0.25);
+  overflow: hidden;
+}
+
+.stepHeaderActive {
+  background: var(--ink);
+  color: #ffffff;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.stepNumActive {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.stepHeaderInactive {
+  background: #ffffff;
+  color: #878787;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.stepHeaderLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.stepNumInactive {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #f0ece5;
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.checkMark {
+  color: #15803d;
+  font-size: 14px;
+  margin-left: 2px;
+}
+
+.completedSummary {
+  margin: 4px 0 0 34px;
+  font-size: 13px;
+  font-weight: 400;
+  color: #46423d;
+  letter-spacing: 0;
+}
+
+.changeBtn {
+  border: 1.5px solid var(--ink);
+  background: #ffffff;
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.changeBtn:hover {
+  background: var(--ink);
+  color: #ffffff;
+}
+
+.stepBody {
+  padding: 24px 36px 26px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+  margin-bottom: 22px;
+}
+
+.formLabel {
+  font-size: 13px;
+  color: #212121;
+  padding-top: 8px;
+}
+
+.required {
+  color: #dc2626;
+}
+
+.selectInput {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid #c2c2c2;
+  padding: 8px 28px 8px 0;
+  font: inherit;
+  font-size: 14px;
+  color: #212121;
+  background: transparent;
+  outline: none;
+}
+
+.selectInput:focus {
+  border-bottom-color: var(--ink);
+}
+
+.commentsInput {
+  width: 100%;
+  min-height: 92px;
+  border: 1px solid #d8d5cf;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font: inherit;
+  font-size: 13px;
+  color: var(--ink);
+  resize: vertical;
+  outline: none;
+}
+
+.commentsInput:focus {
+  border-color: var(--ink);
+}
+
+.errorText {
+  margin: 0 0 14px;
+  font-size: 13px;
+  font-weight: 500;
+  color: #dc2626;
+}
+
+.continueRow {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.orangeBtn {
+  background: var(--ink);
+  color: #ffffff;
+  border: 0;
+  border-radius: 999px;
+  padding: 12px 28px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.orangeBtn:hover:not(:disabled) {
+  background: #a65308;
+}
+
+.orangeBtn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Step 2: Refund Modes */
+.refundTitle {
+  margin: 0 0 18px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #212121;
+}
+
+.refundOption {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 10px 0;
+  cursor: pointer;
+}
+
+.refundOption input[type="radio"] {
+  margin-top: 3px;
+  accent-color: var(--ink);
+  width: 16px;
+  height: 16px;
+}
+
+.refundOptionTitle {
+  font-size: 14px;
+  font-weight: 500;
+  color: #212121;
+  margin: 0;
+}
+
+.refundOptionSub {
+  font-size: 12px;
+  color: #6b7280;
+  margin: 4px 0 0;
+}
+
+.refundActionBlock {
+  margin: 14px 0 18px 28px;
+}
+
+.termsNote {
+  margin: 0 0 14px;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.termsNote a {
+  color: #a65308;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.refundDivider {
+  border-top: 1px solid #f0f0f0;
+  margin: 12px 0;
+}
+
+/* Right sidebar: ITEM DETAILS */
+.itemCard {
+  background: #ffffff;
+  border: 1px solid #e4e0d8;
+  border-radius: 16px;
+  box-shadow: 0 18px 36px -28px rgba(30, 20, 10, 0.25);
+  overflow: hidden;
+  position: sticky;
+  top: 126px;
+}
+
+.itemCardHeader {
+  padding: 14px 20px;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 13px;
+  font-weight: 700;
+  color: #878787;
+  letter-spacing: 0.03em;
+}
+
+.itemCardBody {
+  padding: 16px 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.itemMetaCol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.itemTitle {
+  margin: 0;
+  font-size: 14px;
+  color: #212121;
+  line-height: 1.4;
+}
+
+.itemQty {
+  margin: 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.itemPrice {
+  margin: 4px 0 0;
+  font-size: 17px;
+  font-weight: 700;
+  color: #212121;
+}
+
+.itemThumb {
+  position: relative;
+  width: 72px;
+  height: 86px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: #f4f4f5;
+  flex-shrink: 0;
+}
+
+.itemThumb img {
+  object-fit: cover;
+  object-position: center 12%;
+}
+
+@media (max-width: 900px) {
+  .page {
+    padding: 96px 16px 48px;
+  }
+
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .itemCard {
+    position: static;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .stepBody {
+    padding: 20px;
+  }
+}

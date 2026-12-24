@@ -1,0 +1,79 @@
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding-bottom: 2px;
+}
+
+.row::-webkit-scrollbar {
+  display: none;
+}
+
+.pill {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid #d8d5cf;
+  background: #ffffff;
+  color: #171717;
+  font: 500 13.5px var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+  flex-shrink: 0;
+}
+
+.pill:hover {
+  border-color: #171717;
+}
+
+.pillActive {
+  background: #171717;
+  color: #ffffff;
+  border-color: #171717;
+}
+
+.selectWrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.select {
+  padding: 9px 14px;
+  border-radius: 999px;
+  border: 1px solid #d8d5cf;
+  background: #ffffff;
+  color: #171717;
+  font: 500 13.5px var(--sans);
+  white-space: nowrap;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.select:hover,
+.select:focus-visible {
+  border-color: #171717;
+}
+
+.chevron {
+  position: absolute;
+  right: 12px;
+  pointer-events: none;
+  color: #55514c;
+  font-size: 12px;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .pill, .select { padding: 8px 13px; font-size: 13px; }
+}
+
+@media (max-width: 380px) {
+  .pill, .select { padding: 7px 11px; font-size: 12.5px; }
+}

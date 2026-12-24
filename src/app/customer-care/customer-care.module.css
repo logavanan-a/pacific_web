@@ -1,0 +1,118 @@
+.page {
+  min-height: 65vh;
+  padding: 160px clamp(20px, 5vw, 72px) 100px;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(ellipse at 50% 70%, rgba(234, 151, 15, .12), transparent 40%),
+    var(--page);
+}
+
+.support {
+  width: min(680px, 100%);
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 16px;
+  color: #a65308;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+.support h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1.05;
+}
+
+
+.intro {
+  margin: 14px 0 32px;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  text-align: left;
+}
+
+.option {
+  min-height: 94px;
+  padding: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 1px solid #e5e1da;
+  border-radius: 6px;
+  background: #fff;
+  transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.option:hover {
+  transform: translateY(-2px);
+  border-color: #e3a15e;
+  box-shadow: 0 12px 24px -18px rgba(37, 29, 20, .5);
+}
+
+.option:focus-visible,
+.backLink:focus-visible {
+  outline: 2px solid #a65308;
+  outline-offset: 3px;
+}
+
+.option strong,
+.option small {
+  display: block;
+}
+
+.option strong {
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.option small {
+  margin-top: 5px;
+  color: var(--soft);
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.arrow {
+  color: #a65308;
+  font-size: 18px;
+}
+
+.backLink {
+  display: inline-block;
+  margin-top: 28px;
+  color: #625f59;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .page {
+    min-height: 60vh;
+    padding: 120px 20px 72px;
+  }
+
+  .options {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 960px) {
+  .page { padding-top: 130px; }
+  .support { width: min(600px, 100%); }
+}

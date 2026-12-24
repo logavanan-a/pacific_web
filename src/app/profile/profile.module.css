@@ -1,0 +1,322 @@
+.page {
+  min-height: 65vh;
+  padding: 150px clamp(20px, 5vw, 72px) 100px;
+  background:
+    radial-gradient(ellipse at 82% 18%, rgba(234, 151, 15, .1), transparent 34%),
+    var(--page);
+}
+
+.content {
+  width: min(860px, 100%);
+  margin: 0 auto;
+}
+
+.pageHeading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.eyebrow {
+  margin: 0 0 12px;
+  color: #a65308;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .18em;
+}
+
+.pageHeading h1 {
+  margin: 0;
+  font-size: clamp(36px, 5vw, 54px);
+  font-weight: 500;
+  letter-spacing: -.055em;
+  line-height: 1;
+}
+
+.intro {
+  margin: 12px 0 0;
+  color: var(--soft);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.backLink {
+  flex: none;
+  color: #625f59;
+  font-size: 12px;
+  text-underline-offset: 3px;
+}
+
+.backLink:focus-visible,
+.editButton:focus-visible,
+.primaryButton:focus-visible,
+.secondaryButton:focus-visible {
+  outline: 2px solid #a65308;
+  outline-offset: 3px;
+}
+
+.profileCard,
+.feedbackCard {
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid #e8e4dc;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, .92);
+  box-shadow: 0 24px 70px -55px rgba(37, 29, 20, .45);
+}
+
+.profileSection + .profileSection {
+  margin-top: 30px;
+  padding-top: 30px;
+  border-top: 1px solid #eeebe5;
+}
+
+.sectionHeading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.sectionHeading h2 {
+  margin: 0;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.editButton {
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: #a65308;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.editButton:disabled {
+  cursor: not-allowed;
+  opacity: .45;
+}
+
+.fieldGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 7px;
+  color: #625f59;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.field input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid #e5e1da;
+  border-radius: 4px;
+  outline: none;
+  background: #f8f7f5;
+  color: var(--ink);
+  font: inherit;
+  font-size: 13px;
+  transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+
+.field input:read-only {
+  cursor: default;
+}
+
+.field input:not(:read-only) {
+  background: #fff;
+}
+
+.field input:focus {
+  border-color: #b86c2e;
+  box-shadow: 0 0 0 3px rgba(166, 83, 8, .1);
+}
+
+.genderField {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+  color: #625f59;
+  font-size: 12px;
+}
+
+.genderField legend {
+  margin-bottom: 10px;
+  color: #625f59;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.genderField label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.genderField input {
+  accent-color: #a65308;
+}
+
+.genderField:disabled {
+  opacity: .8;
+}
+
+.singleFieldForm .field {
+  max-width: 430px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: 42px;
+  padding: 0 18px;
+  border: 1px solid var(--ink);
+  border-radius: 4px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  transition: background .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.primaryButton {
+  background: var(--ink);
+  color: #fff;
+}
+
+.primaryButton:hover:not(:disabled) {
+  border-color: #a65308;
+  background: #a65308;
+}
+
+.secondaryButton {
+  background: #fff;
+  color: var(--ink);
+}
+
+.secondaryButton:hover:not(:disabled) {
+  background: #f5f2ed;
+}
+
+.primaryButton:disabled,
+.secondaryButton:disabled {
+  cursor: wait;
+  opacity: .65;
+}
+
+.feedback {
+  margin: 50px 0;
+  color: var(--soft);
+  text-align: center;
+  font-size: 14px;
+}
+
+.feedbackCard {
+  display: grid;
+  justify-items: center;
+  gap: 18px;
+}
+
+.error,
+.notice {
+  margin: 0 0 18px;
+  padding: 12px 14px;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.error {
+  background: #fff0ed;
+  color: #9c2d1f;
+}
+
+.notice {
+  background: #edf7ee;
+  color: #226333;
+}
+
+.feedbackCard .error {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .page {
+    min-height: 60vh;
+    padding: 120px 20px 72px;
+  }
+
+  .pageHeading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .fieldGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---- Flipkart-style account layout ---- */
+.shell { display: grid; grid-template-columns: 250px 1fr; gap: 20px; align-items: start; }
+
+.sidebar { background: #fff; border: 1px solid var(--line, #e5e5e5); border-radius: 4px; overflow: hidden; }
+.sidebarUser { display: flex; align-items: center; gap: 12px; padding: 16px; border-bottom: 1px solid var(--line, #e5e5e5); font-size: 13px; }
+.sidebarUser strong { display: block; font-size: 15px; }
+.avatar { width: 44px; height: 44px; border-radius: 50%; background: #1a1a1a; color: #fff; display: grid; place-items: center; font-weight: 600; }
+.sideLink { display: block; width: 100%; padding: 14px 20px; border: 0; background: transparent; text-align: left; font: 600 13px var(--sans, inherit); letter-spacing: .04em; color: #555; cursor: pointer; border-bottom: 1px solid var(--line, #eee); text-decoration: none; }
+.sideLink:hover, .sideLinkActive { color: #a65308; background: #fff7ec; }
+.sideLinkDanger { color: #c52f3b; }
+.mainCol { display: grid; gap: 20px; min-width: 0; }
+.otpBox { margin-top: 14px; padding: 14px; background: #fff7ec; border: 1px dashed #e0a458; border-radius: 4px; display: grid; gap: 10px; }
+.otpBox p { margin: 0; font-size: 13px; }
+.linkButton { border: 0; background: none; padding: 0; color: #a65308; font-weight: 600; cursor: pointer; }
+.addAddressBtn { width: 100%; padding: 16px; border: 1px solid var(--line, #ddd); background: #fff; color: #a65308; font-weight: 600; letter-spacing: .04em; text-align: left; cursor: pointer; margin-bottom: 16px; }
+.addressList { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.addressCard { padding: 16px; border: 1px solid var(--line, #e5e5e5); margin-bottom: 12px; }
+.addressTags { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.typeTag, .defaultTag { font-size: 10px; font-weight: 700; padding: 3px 8px; background: #eee; color: #555; border-radius: 2px; letter-spacing: .06em; }
+.defaultTag { background: #e6f4ea; color: #1e7b3a; }
+.addressMenu { margin-left: auto; display: flex; gap: 14px; }
+.addressMenu button { border: 0; background: none; cursor: pointer; color: #555; font-weight: 600; font-size: 12.5px; }
+.addressMenu button:hover { color: #a65308; }
+.addressName { margin: 0 0 6px; display: flex; gap: 14px; }
+.addressText { margin: 0; color: #444; font-size: 14px; line-height: 1.5; }
+.addressForm { display: grid; gap: 14px; padding: 16px; background: #fff9f1; margin-bottom: 14px; }
+.addressForm h3 { margin: 0; font-size: 13px; letter-spacing: .06em; color: #a65308; }
+.addressForm textarea { width: 100%; font: inherit; padding: 10px; border: 1px solid var(--line, #ddd); border-radius: 4px; resize: vertical; }
+.checkRow { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.dangerZone { padding: 18px 28px 24px; border-top: 1px solid var(--line, #eee); display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.dangerZone p { margin: 0; flex: 1 1 260px; color: #666; font-size: 13px; }
+.dangerButton { padding: 10px 18px; border: 1px solid #c52f3b; background: #fff; color: #c52f3b; font-weight: 600; cursor: pointer; border-radius: 4px; }
+.dangerButton:hover { background: #c52f3b; color: #fff; }
+.faq { padding: 18px 28px 24px; border-top: 1px solid var(--line, #eee); font-size: 13px; color: #555; }
+.faq h3 { font-size: 14px; margin: 0 0 8px; color: #222; }
+.faq p { margin: 0 0 12px; }
+@media (max-width: 800px) { .shell { grid-template-columns: 1fr; } }
+.wide { width: min(1100px, 100%); }
+
+.locationBtn { justify-self: start; padding: 10px 16px; border: 0; background: #1a1a1a; color: #fff; font-weight: 600; font-size: 13px; border-radius: 4px; cursor: pointer; }
+.locationBtn:disabled { opacity: .6; cursor: wait; }
