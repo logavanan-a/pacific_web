@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 # Clothing Store
 
 A Next.js App Router storefront with an animated FIELD DAY collection, try-on
@@ -70,7 +69,3 @@ The remote image host is allow-listed in `next.config.ts` for Next.js image
 optimization. `gsap` and `lenis` power the animation and smooth scrolling.
 # backend_pacific
 # pacific_web
-=======
-# backend_pacific
-# backend_pacific
->>>>>>> a75b9b348bbb019e2065a487ae23edef7adfe477

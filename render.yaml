@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: pacific-web
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm ci --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: 22.24.0
+      - key: NEXT_PUBLIC_AUTH_API_BASE_URL
+        value: https://pacific-backend-i6jh.onrender.com/api
