@@ -398,8 +398,8 @@ html.lenis, html.lenis body { height: auto; }
   .foot { padding: 40px 16px 20px; border-radius: 24px 24px 0 0; }
   .foot-cols { grid-template-columns: 1fr 1fr; gap: 20px; font-size: 13.5px; }
   .foot-mark { margin-top: 32px; font-size: clamp(42px, 15vw, 92px); }
-  .social-rail { right: 10px; gap: 6px; }
-  .social-button { width: 36px; height: 36px; }
+  .social-rail { right: 12px; gap: 8px; }
+  .social-button { width: 40px; height: 40px; border-width: 2px; }
 }
 
 /* ---------------- premium layer ---------------- */
@@ -877,8 +877,8 @@ html[data-search-open] .top { z-index: 300; }
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
   }
-  .social-rail { right: 10px; gap: 6px; }
-  .social-button { width: 34px; height: 34px; }
+  .social-rail { right: 12px; gap: 8px; }
+  .social-button { width: 40px; height: 40px; border-width: 2px; }
   .try-left { left: 20px; }
   .try-left h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 10px; }
   .try-left p:last-child { font-size: 13px; line-height: 1.45; }
@@ -913,4 +913,23 @@ html[data-search-open] .top { z-index: 300; }
   .r-card { grid-template-columns: 150px 1fr; gap: 22px; padding: 20px; }
   .r-card img { width: 150px; height: 190px; }
   .r-card blockquote { font-size: clamp(18px, 2.2vw, 24px); }
+}
+
+/* ---- phones: no floating social rail (the app has none); the links sit in the footer instead ---- */
+.foot-social { display: none; }
+@media (max-width: 760px) {
+  .social-rail { display: none; }
+  .foot-social { display: grid; gap: 10px; margin-top: 22px; }
+  .foot-social b { color: var(--ink); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+  .foot-social-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .foot-social-row .social-button[data-platform="instagram"] { --social-color: #c13584; }
+  .foot-social-row .social-button[data-platform="linkedin"] { --social-color: #0a66c2; }
+  .foot-social-row .social-button[data-platform="facebook"] { --social-color: #1877f2; }
+  .foot-social-row .social-button[data-platform="youtube"] { --social-color: #f00; }
+  .foot-social-row .social-button[data-platform="x"] { --social-color: #111; }
+  .foot-social-row .social-button[data-platform="facebook"] svg,
+  .foot-social-row .social-button[data-platform="linkedin"] svg,
+  .foot-social-row .social-button[data-platform="x"] svg { fill: currentColor; stroke: none; }
+  .foot-social-row .social-button[data-platform="youtube"] svg rect { fill: currentColor; stroke: none; }
+  .foot-social-row .social-button { position: static; width: 38px; height: 38px; padding: 8px; border-width: 1.5px; }
 }

@@ -2,7 +2,7 @@ import { SOCIAL_LINKS } from "@/data/socialLinks";
 
 type SocialPlatform = (typeof SOCIAL_LINKS)[number]["platform"];
 
-function SocialIcon({ platform }: { platform: SocialPlatform }) {
+export function SocialIcon({ platform }: { platform: SocialPlatform }) {
   switch (platform) {
     case "instagram":
       return (

@@ -13,14 +13,14 @@ import {
   TYPES,
   byId,
 } from "@/data/products";
-import { asset } from "@/lib/asset";
+import { staticImage } from "@/lib/asset";
 import { useStore } from "@/components/Store";
 import { Spinner } from "@/components/Spinner";
 import { CategoryFilter } from "@/components/CategoryFilter";
 import { CardHeartButton } from "@/components/CardHeartButton";
 
 const imageUrl = (name: string, small = false) =>
-  asset(`https://smartduke.studio/demo/fieldday/img/${name}${small ? "-sm" : ""}.webp`);
+  staticImage(`${name}${small ? "-sm" : ""}.webp`);
 
 type StoreProduct = {
   id: string;
@@ -437,7 +437,7 @@ function LookbookSection() {
               <span className="lb-time">{moment.time}</span>
               <div className="lb-frame">
                 <Image
-                  src={asset(`/img/lookbook/${moment.img}.webp`)}
+                  src={staticImage(`${moment.img}.webp`)}
                   alt={`${moment.place}, wearing ${product.name}`}
                   fill
                   sizes="(max-width: 760px) 100vw, (max-width: 1100px) 60vw, 50vw"

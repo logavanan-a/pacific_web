@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { CARDS, HERO_CARD, PRODUCTS, byId } from "@/data/products";
-import { asset } from "@/lib/asset";
+import { staticImage } from "@/lib/asset";
 import { useStore } from "@/components/Store";
 import { Details } from "@/components/Details";
 import { Chevron } from "@/components/Chevron";
@@ -324,7 +324,7 @@ export function Show() {
                 <span className="lt" data-i={k}>
                   {looks(k).map((img, n) => {
                     const dbLook = dbItems[(k + n) % Math.max(1, dbItems.length)];
-                    const bgUrl = dbLook?.imageUrl ?? asset(`https://smartduke.studio/demo/fieldday/img/${img}-sm.webp`);
+                    const bgUrl = dbLook?.imageUrl ?? staticImage(`${img}-sm.webp`);
                     return (
                       <span
                         key={`${img}-${n}`}
@@ -389,7 +389,7 @@ export function Show() {
                       <Image
                         key={`${p.id}-${x.id}`}
                         className={`tone${x.id === colour ? " on" : ""}`}
-                        src={asset(`https://smartduke.studio/demo/fieldday/img/${x.img}.webp`)}
+                        src={staticImage(`${x.img}.webp`)}
                         alt={x.id === colour ? `${p.name} in ${x.name}` : ""}
                         fill
                         sizes="(max-width: 760px) 33vw, 200px"
@@ -398,7 +398,7 @@ export function Show() {
                     ))
                   ) : (
                     <Image
-                      src={asset(`https://smartduke.studio/demo/fieldday/img/${c.img}-sm.webp`)}
+                      src={staticImage(`${c.img}-sm.webp`)}
                       alt={cp.name}
                       fill
                       sizes="(max-width: 760px) 33vw, 200px"
@@ -626,7 +626,7 @@ export function Show() {
               : PRODUCTS.map((x, i) => (
                   <button key={x.id} type="button" role="tab" aria-selected={i === idx} aria-label={x.name} onClick={() => go(i)} style={{ "--tint": x.tint } as React.CSSProperties}>
                     <Image
-                      src={asset(`https://smartduke.studio/demo/fieldday/img/${x.colours[0].img}-sm.webp`)}
+                      src={staticImage(`${x.colours[0].img}-sm.webp`)}
                       alt=""
                       fill
                       sizes="(max-width: 760px) 30px, 44px"

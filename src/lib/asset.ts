@@ -1,3 +1,7 @@
-/** A file in public/, with the site's base path in front (NEXT_PUBLIC_BASE_PATH, empty by default). */
-export const BASE = "https://smartduke.studio/demo/fieldday";
-export const asset = (path: string) => (BASE && path.startsWith(`${BASE}/`) ? path : `${BASE}${path}`);
+/** Local static assets served from public/static/image/ (with optional NEXT_PUBLIC_BASE_PATH). */
+export const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+export const asset = (path: string) =>
+  path.startsWith("http://") || path.startsWith("https://")
+    ? path
+    : `${BASE}${path.startsWith("/") ? path : `/${path}`}`;
+export const staticImage = (filename: string) => asset(`/static/image/${filename}`);

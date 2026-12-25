@@ -502,7 +502,7 @@ export function Header() {
           </div>
           <button type="button" className="bag" aria-label={`Bag, ${safeBagCount} items`} onClick={() => setBagOpen(true)}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>
-            <b>{safeBagCount}</b>
+            {safeBagCount > 0 ? <b>{safeBagCount}</b> : null}
           </button>
           <button type="button" className="menu-btn" aria-label={open ? "Close menu" : "Menu"} aria-expanded={open} aria-controls="menu" onClick={() => setOpen((o) => !o)}><i /><i /></button>
         </div>
