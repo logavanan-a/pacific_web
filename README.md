@@ -68,3 +68,4 @@ src/
 The remote image host is allow-listed in `next.config.ts` for Next.js image
 optimization. `gsap` and `lenis` power the animation and smooth scrolling.
 # backend_pacific
+# pacific_web
