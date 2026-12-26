@@ -32,6 +32,7 @@ type StoreProduct = {
   isNewArrival: boolean;
   colourName: string;
   imageUrl: string;
+  code?: string;
 };
 
 type ShopItem = {
@@ -47,6 +48,7 @@ type ShopItem = {
   imageUrl: string;
   colourId?: string;
   tint?: string;
+  code?: string;
 };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -114,6 +116,7 @@ function normalizeStoreProduct(value: unknown, index: number): StoreProduct | nu
     isNewArrival: value.is_new_arrival === true,
     colourName: color,
     imageUrl,
+    code: readText(value.product_code),
   };
 }
 
@@ -587,6 +590,7 @@ function DropGallery() {
                   image={product.imageUrl}
                 />
               </div>
+              {product.code ? <p className="p-code">{product.code}</p> : null}
               <div className="g-meta">
                 <b>{product.name}</b>
                 <span className="price-stack">
@@ -695,6 +699,7 @@ function ShopSection() {
           type: item.category,
           colourName: item.colourName,
           imageUrl: item.imageUrl,
+          code: item.code,
         }))
       : PRODUCTS
         .flatMap((product) => product.colours.map((colour) => ({
@@ -798,6 +803,7 @@ function ShopSection() {
                     <span aria-hidden="true">{staticProduct ? "+" : "↗"}</span> {staticProduct ? "Add to bag" : "View product"}
                   </button>
                 </div>
+                {"code" in item && item.code ? <p className="p-code">{item.code}</p> : null}
                 <div className="meta">
                   <button
                     type="button"

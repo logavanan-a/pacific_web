@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
+import { ZoomImage } from "@/components/ZoomImage";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Header } from "@/components/Header";
 import { RecentlyViewedAndLiked } from "@/components/RecentlyViewedAndLiked";
@@ -833,15 +834,17 @@ function ProductDetailPageInner() {
                 )}
               </div>
               <div ref={mainImageWrapRef} className={styles.mainImage}>
-                <Image
-                  ref={mainImageRef}
-                  src={images[activeImage] ?? fallbackImage}
-                  alt={product.name}
-                  fill
-                  sizes="(max-width: 760px) 92vw, 42vw"
-                  priority
-                  unoptimized
-                />
+                <ZoomImage key={images[activeImage] ?? fallbackImage}>
+                  <Image
+                    ref={mainImageRef}
+                    src={images[activeImage] ?? fallbackImage}
+                    alt={product.name}
+                    fill
+                    sizes="(max-width: 760px) 92vw, 42vw"
+                    priority
+                    unoptimized
+                  />
+                </ZoomImage>
                 {displayedDiscount > 0 && (
                   <span className={styles.discountBadge}>{displayedDiscount}% OFF</span>
                 )}

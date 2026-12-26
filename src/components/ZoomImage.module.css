@@ -1,0 +1,32 @@
+.box {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  cursor: zoom-in;
+  touch-action: pan-y; /* one finger scrolls the page until zoomed */
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.zoomed {
+  cursor: grab;
+  touch-action: none;
+}
+
+.dragging.zoomed {
+  cursor: grabbing;
+}
+
+.inner {
+  position: absolute;
+  inset: 0;
+  transition: transform 0.15s ease-out;
+}
+
+.dragging .inner {
+  transition: none;
+}
+
+.inner img {
+  pointer-events: none;
+}

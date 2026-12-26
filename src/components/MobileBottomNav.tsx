@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useEffect, useState, useSyncExternalStore } from "react";
-import { useStore } from "@/components/Store";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useState } from "react";
 import { AUTH_EVENT, clearAuthTokens, ensureValidAccessToken } from "@/lib/clientSession";
 import { fetchMenuItems, filterMenuItemsByDisplay, type MenuItem } from "@/lib/menus";
 import { API_BASE_URL } from "@/config/api";
@@ -47,6 +46,20 @@ function SheetIcon({ icon }: { icon?: string | null }) {
           <path d="M4 9h10a5 5 0 0 1 0 10h-3" />
         </svg>
       );
+    case "address":
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 21s-7-5.6-7-11a7 7 0 0 1 14 0c0 5.4-7 11-7 11Z" />
+          <circle cx="12" cy="10" r="2.5" />
+        </svg>
+      );
+    case "logout":
+      return (
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5" />
+          <path d="m10 16 4-4-4-4m4 4H3" />
+        </svg>
+      );
     case "support":
       return (
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -63,21 +76,51 @@ function SheetIcon({ icon }: { icon?: string | null }) {
   }
 }
 
+/** Pages that belong to the account: they all carry the side bar on phone and tablet. */
+const ACCOUNT_ROUTES = ["/profile", "/orders", "/wallet", "/coupons", "/return-exchange", "/customer-care"];
+/** Fits under an icon on the narrow phone rail. */
+const SHORT_LABEL: Record<string, string> = { profile: "Profile", orders: "Orders", wallet: "Wallet", coupon: "Coupons", returns: "Returns", support: "Support" };
+
+type RailItem = { href: string; icon: string; label: string; short: string };
+
+function AccountRail({ menus, onLogout, loggingOut }: { menus: MenuItem[]; onLogout: () => void; loggingOut: boolean }) {
+  const pathname = usePathname();
+  const tab = useSearchParams().get("tab");
+  const current = pathname === "/profile" && tab === "addresses" ? "/profile?tab=addresses" : pathname;
+
+  const items: RailItem[] = menus.map((menu) => {
+    const icon = menu.slug === "profile-support" ? "support" : (menu.icon ?? "");
+    return { href: menu.app_link || "/profile", icon, label: menu.name, short: SHORT_LABEL[icon] ?? menu.name };
+  });
+  // addresses live on the profile page, so the menu API does not list them
+  items.splice(1, 0, { href: "/profile?tab=addresses", icon: "address", label: "Manage addresses", short: "Address" });
+
+  return (
+    <aside className={styles.rail} data-account-rail aria-label="Account sections">
+      {items.map((item) => {
+        const active = current === item.href || (item.href === "/orders" && current.startsWith("/orders/"));
+        return (
+          <Link key={item.href} href={item.href} className={`${styles.railItem} ${active ? styles.railActive : ""}`} aria-current={active ? "page" : undefined}>
+            <SheetIcon icon={item.icon} />
+            <span className={styles.railShort}>{item.short}</span>
+            <span className={styles.railLong}>{item.label}</span>
+          </Link>
+        );
+      })}
+      <button type="button" className={`${styles.railItem} ${styles.railLogout}`} disabled={loggingOut} onClick={onLogout}>
+        <SheetIcon icon="logout" />
+        <span>{loggingOut ? "Wait…" : "Log out"}</span>
+      </button>
+    </aside>
+  );
+}
+
 export function MobileBottomNav() {
   const pathname = usePathname();
-  const { count, setBagOpen, wishlistCount, setWishlistOpen } = useStore();
-  const [accountSheetOpen, setAccountSheetOpen] = useState(false);
+  const router = useRouter();
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [profileMenus, setProfileMenus] = useState<MenuItem[]>([]);
   const [loggingOut, setLoggingOut] = useState(false);
-
-  const hydrated = useSyncExternalStore(
-    () => () => {},
-    () => true,
-    () => false,
-  );
-  const safeBag = hydrated ? count : 0;
-  const safeLiked = hydrated ? wishlistCount : 0;
 
   useEffect(() => {
     let active = true;
@@ -124,94 +167,25 @@ export function MobileBottomNav() {
       clearAuthTokens();
       setIsAuthenticated(false);
       setLoggingOut(false);
-      setAccountSheetOpen(false);
+      router.replace("/login");
     }
   };
 
   const isHome = pathname === "/";
   const isShop = pathname.startsWith("/products") || pathname.startsWith("/collections");
-  const isLiked = pathname.startsWith("/wishlist");
-  const isAccount =
-    accountSheetOpen ||
-    pathname.startsWith("/profile") ||
-    pathname.startsWith("/login") ||
-    pathname.startsWith("/orders") ||
-    pathname.startsWith("/wallet") ||
-    pathname.startsWith("/coupons") ||
-    pathname.startsWith("/return-exchange");
-
-  const authItems = profileMenus.filter((i) => i.icon !== "support" && i.slug !== "profile-support");
-  const supportItems = profileMenus.filter((i) => i.icon === "support" || i.slug === "profile-support");
+  const inAccount = ACCOUNT_ROUTES.some((route) => pathname === route || pathname.startsWith(`${route}/`));
+  const isAccount = inAccount || pathname.startsWith("/login");
 
   return (
     <>
-      {accountSheetOpen && (
-        <div
-          className={styles.sheetBackdrop}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Account menu"
-          onClick={(e) => {
-            if (e.target === e.currentTarget) setAccountSheetOpen(false);
-          }}
-        >
-          <div className={styles.sheet}>
-            {isAuthenticated ? (
-              <>
-                {authItems.map((item) => (
-                  <Link
-                    key={item.id}
-                    href={item.app_link || "/profile"}
-                    className={styles.sheetLink}
-                    onClick={() => setAccountSheetOpen(false)}
-                  >
-                    <SheetIcon icon={item.icon} />
-                    <span>{item.name}</span>
-                  </Link>
-                ))}
-                <button
-                  type="button"
-                  className={styles.sheetAction}
-                  disabled={loggingOut}
-                  onClick={() => void handleLogout()}
-                >
-                  <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5" />
-                    <path d="m10 16 4-4-4-4m4 4H3" />
-                  </svg>
-                  <span>{loggingOut ? "Logging out..." : "Log out"}</span>
-                </button>
-              </>
-            ) : (
-              <Link
-                href="/login"
-                className={styles.sheetLink}
-                onClick={() => setAccountSheetOpen(false)}
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M14 4h5a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-5" />
-                  <path d="m10 16 4-4-4-4m4 4H3" />
-                </svg>
-                <span>Login</span>
-              </Link>
-            )}
-            {supportItems.map((item) => (
-              <Link
-                key={item.id}
-                href={item.app_link || "/customer-care"}
-                className={`${styles.sheetLink} ${styles.sheetSupport}`}
-                onClick={() => setAccountSheetOpen(false)}
-              >
-                <SheetIcon icon={item.icon || "support"} />
-                <span>{item.name}</span>
-              </Link>
-            ))}
-          </div>
-        </div>
+      {inAccount && isAuthenticated && (
+        <Suspense>
+          <AccountRail menus={profileMenus} onLogout={() => void handleLogout()} loggingOut={loggingOut} />
+        </Suspense>
       )}
 
       <nav className={styles.nav} aria-label="Mobile navigation">
-        <Link href="/" className={`${styles.item} ${isHome ? styles.active : ""}`} onClick={() => setAccountSheetOpen(false)}>
+        <Link href="/" className={`${styles.item} ${isHome ? styles.active : ""}`}>
           <span className={styles.iconWrap}>
             <svg viewBox="0 0 24 24" fill={isHome ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z" strokeLinejoin="round" />
@@ -220,7 +194,7 @@ export function MobileBottomNav() {
           <span>Home</span>
         </Link>
 
-        <Link href="/products" className={`${styles.item} ${isShop ? styles.active : ""}`} onClick={() => setAccountSheetOpen(false)}>
+        <Link href="/products" className={`${styles.item} ${isShop ? styles.active : ""}`}>
           <span className={styles.iconWrap}>
             <svg viewBox="0 0 24 24" fill={isShop ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
               <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" />
@@ -232,60 +206,17 @@ export function MobileBottomNav() {
           <span>Shop</span>
         </Link>
 
-        <button
-          type="button"
-          className={styles.item}
-          onClick={() => {
-            setAccountSheetOpen(false);
-            setBagOpen(true);
-          }}
-        >
+        {/* straight to the profile; it sends signed-out visitors to login */}
+        <Link href="/profile" className={`${styles.item} ${isAccount ? styles.active : ""}`}>
           <span className={styles.iconWrap}>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path d="M5 8h14l-1 12H6L5 8Z" strokeLinejoin="round" />
-              <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
-            </svg>
-            {safeBag > 0 && <b className={styles.badge}>{safeBag > 99 ? "99" : safeBag}</b>}
-          </span>
-          <span>Bag</span>
-        </button>
-
-        <button
-          type="button"
-          className={`${styles.item} ${isLiked ? styles.active : ""}`}
-          onClick={() => {
-            setAccountSheetOpen(false);
-            setWishlistOpen(true);
-          }}
-        >
-          <span className={styles.iconWrap}>
-            <svg viewBox="0 0 24 24" fill={isLiked ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
-              <path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" strokeLinejoin="round" />
-            </svg>
-            {safeLiked > 0 && (
-              <b className={`${styles.badge} ${styles.badgeRed}`}>
-                {safeLiked > 99 ? "99" : safeLiked}
-              </b>
-            )}
-          </span>
-          <span>Liked</span>
-        </button>
-
-        <button
-          type="button"
-          className={`${styles.item} ${isAccount ? styles.active : ""}`}
-          aria-expanded={accountSheetOpen}
-          onClick={() => setAccountSheetOpen((v) => !v)}
-        >
-          <span className={styles.iconWrap}>
-            <svg viewBox="0 0 24 24" fill={isAccount ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={isAccount ? 2.3 : 1.8} aria-hidden="true">
               <circle cx="12" cy="12" r="9" />
               <circle cx="12" cy="9.5" r="3" />
               <path d="M6.5 18.2c1.4-2 3.3-3 5.5-3s4.1 1 5.5 3" strokeLinecap="round" />
             </svg>
           </span>
           <span>Account</span>
-        </button>
+        </Link>
       </nav>
     </>
   );

@@ -406,6 +406,14 @@ export function Header() {
           <span>Search...</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" /><path d="m16 16 4.5 4.5" /></svg>
         </button>
+        <button type="button" className="icon-button wishlist" tabIndex={compact ? 0 : -1} aria-label={`Wishlist, ${safeWishlistCount} saved items`} aria-pressed={safeWishlistCount > 0} onClick={() => setWishlistOpen(true)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 8.8c0 5.2-8.8 11-8.8 11s-8.8-5.8-8.8-11A4.8 4.8 0 0 1 12 6.1a4.8 4.8 0 0 1 8.8 2.7Z" /></svg>
+          {safeWishlistCount > 0 ? <b>{safeWishlistCount}</b> : null}
+        </button>
+        <button type="button" className="bag" tabIndex={compact ? 0 : -1} aria-label={`Bag, ${safeBagCount} items`} onClick={() => setBagOpen(true)}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z" /><path d="M9 8V6.5a3 3 0 0 1 6 0V8" /></svg>
+          {safeBagCount > 0 ? <b>{safeBagCount}</b> : null}
+        </button>
       </div>
       <div className="header-main">
         <Link className="brand" href="/">PACIFIC<i>.</i></Link>

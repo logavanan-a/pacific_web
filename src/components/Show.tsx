@@ -35,13 +35,14 @@ const WORD = ["P", "A", "C", "I", "F", "I", "C"];
 const POOL = ["tee-mustard", "hoodie-cobalt", "crew-white", "fleece-sky", "hoodie-black", "varsity-lilac", "hoodie-sky", "hoodie-black-2", "crew-red", "crew-blue"];
 /** letter k's looks: its own card first (the one that escapes), then three others, different for every letter */
 const looks = (k: number) => [CARDS[k].img, ...[3, 6, 8].map((o) => POOL[(POOL.indexOf(CARDS[k].img) + o) % POOL.length])];
-/** on phones the arc would hang off both edges, so the six cards sit in a tilted 3 × 2 grid, each easy to tap */
+/** on phones the arc would hang off both edges (and squash on tablets), so the six cards sit in a tilted 3 × 2 grid, each easy to tap */
 const GRID_TILT = [-3, 2, -2, 2.5, -2.5, 3];
 function fan(i: number): Box {
   const u = unit(), ph = phone();
   if (i >= N_FAN) return { ...fan(N_FAN - 1), x: innerWidth, r: 10 }; // the extras wait off screen
-  if (ph) {
-    const gap = 10, w = (innerWidth - 40 - 2 * gap) / 3, h = w * 1.25, row = Math.floor(i / 3), col = i % 3;
+  if (innerWidth <= 1050) {
+    // phones and tablets: a 3 × 2 grid, capped so it stays clear of the headline and button
+    const gap = ph ? 10 : 18, w = Math.min((innerWidth - 40 - 2 * gap) / 3, ph ? Infinity : innerHeight * 0.19), h = w * 1.25, row = Math.floor(i / 3), col = i % 3;
     return { x: (col - 1) * (w + gap), y: innerHeight * 0.02 + (row - 0.5) * (h + gap * 1.6), w, h, r: GRID_TILT[i] };
   }
   const t = i - (N_FAN - 1) / 2, step = ph ? 64 * (innerWidth / 390) : 168 * u;

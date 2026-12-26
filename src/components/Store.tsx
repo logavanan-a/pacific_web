@@ -226,7 +226,8 @@ export function StoreProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const lenis = new Lenis({ lerp: 0.085 });
+    // allowNestedScroll: popups and side panels keep scrolling while the page behind them is stopped
+    const lenis = new Lenis({ lerp: 0.085, allowNestedScroll: true });
     (window as unknown as { __lenis?: Lenis }).__lenis = lenis;
     lenis.on("scroll", ScrollTrigger.update);
     const tick = (t: number) => lenis.raf(t * 1000);

@@ -315,7 +315,8 @@
 .faq { padding: 18px 28px 24px; border-top: 1px solid var(--line, #eee); font-size: 13px; color: #555; }
 .faq h3 { font-size: 14px; margin: 0 0 8px; color: #222; }
 .faq p { margin: 0 0 12px; }
-@media (max-width: 800px) { .shell { grid-template-columns: 1fr; } }
+/* phone and tablet use the fixed account side bar instead */
+@media (max-width: 1050px) { .shell { grid-template-columns: 1fr; } .sidebar { display: none; } }
 .wide { width: min(1100px, 100%); }
 
 .locationBtn { justify-self: start; padding: 10px 16px; border: 0; background: #1a1a1a; color: #fff; font-weight: 600; font-size: 13px; border-radius: 4px; cursor: pointer; }

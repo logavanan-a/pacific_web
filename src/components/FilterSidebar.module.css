@@ -219,3 +219,9 @@
     display: block;
   }
 }
+
+/* touch screens: one scroll area only. Lists scrolling inside a scrolling panel trap the finger. */
+@media (max-width: 1050px) {
+  .sectionBody { max-height: none; overflow: visible; }
+  .sidebar { max-height: min(60dvh, 620px); overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
+}

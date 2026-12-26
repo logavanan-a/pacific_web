@@ -27,6 +27,10 @@ type Rule = { selector: string; aos: string; stagger?: number; homeToo?: boolean
 const RULES: Rule[] = [
   { selector: ".grid > .item", aos: "fade-up", stagger: 60 },
   { selector: ".load-more-wrap", aos: "fade-up" },
+  { selector: ".shop-head", aos: "fade-up", homeToo: true },
+  { selector: ".r-head", aos: "fade-up", homeToo: true },
+  { selector: ".lb-head > *", aos: "fade-up", stagger: 90, homeToo: true },
+  { selector: ".lb-item", aos: "fade-up", homeToo: true },
   { selector: ".foot-cols > *", aos: "fade-up", stagger: 90, homeToo: true },
   { selector: ".foot-mark", aos: "blur-in", homeToo: true },
   { selector: ".foot-small", aos: "fade", homeToo: true },

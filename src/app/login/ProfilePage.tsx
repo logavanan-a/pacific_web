@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { Suspense, useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Breadcrumb } from "@/components/Breadcrumb";
 import { Header } from "@/components/Header";
 import { StoreProvider } from "@/components/Store";
@@ -140,6 +140,13 @@ function toProfileFields(profile: ProfileData): ProfileFields {
     email: readString(profile, "email"),
     mobile: readString(profile, "mobile"),
   };
+}
+
+/** The phone and tablet side bar picks a tab through the address: /profile?tab=addresses */
+function TabFromUrl({ onTab }: { onTab: (tab: "profile" | "addresses") => void }) {
+  const tab = useSearchParams().get("tab");
+  useEffect(() => onTab(tab === "addresses" ? "addresses" : "profile"), [tab, onTab]);
+  return null;
 }
 
 export default function ProfilePage() {
@@ -345,6 +352,9 @@ export default function ProfilePage() {
   return (
     <StoreProvider>
       <Header />
+      <Suspense>
+        <TabFromUrl onTab={setTab} />
+      </Suspense>
       <main className={styles.page}>
         <div className={`${styles.content} ${styles.wide}`}>
           <Breadcrumb

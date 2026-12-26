@@ -19,7 +19,7 @@ export type CheckoutItem = {
   image?: string;
 };
 
-type PaymentMethod = "upi" | "cod";
+type PaymentMethod = "upi" | "credit_card" | "debit_card" | "cod";
 
 type AddressForm = {
   fullName: string;
@@ -109,6 +109,16 @@ const PAYMENT_OPTIONS: Array<{
     badge: "Recommended",
   },
   {
+    id: "credit_card",
+    title: "Credit Card",
+    subtitle: "Visa, Mastercard, RuPay or American Express",
+  },
+  {
+    id: "debit_card",
+    title: "Debit Card",
+    subtitle: "Visa, Mastercard or RuPay debit cards",
+  },
+  {
     id: "cod",
     title: "Cash on Delivery",
     subtitle: `Pay when delivered (₹${COD_FEE} handling fee applies)`,
@@ -157,7 +167,11 @@ async function getBrowserEmail(): Promise<string> {
 
 export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }: Props) {
   const [items, setItems] = useState<CheckoutItem[]>(initialItems);
-  const [step, setStep] = useState<"address" | "payment" | "confirmed">("address");
+  const [step, setStep] = useState<"login" | "address" | "payment" | "confirmed">("address");
+  // Checked when the checkout opens: guests log in first, signed-in users skip to the address.
+  const [authState, setAuthState] = useState<"checking" | "guest" | "user">("checking");
+  const [needsLogin, setNeedsLogin] = useState(false);
+  const [loginMobile, setLoginMobile] = useState("");
   const [address, setAddress] = useState<AddressForm>(() => readSavedAddress());
   const [formError, setFormError] = useState("");
   const [pincodeStatus, setPincodeStatus] = useState("");
@@ -186,6 +200,21 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
   const emailInputRef = useRef<HTMLInputElement | null>(null);
   const autoLocatedRef = useRef(false);
   const emailValueRef = useRef("");
+
+  useEffect(() => {
+    let active = true;
+    void ensureValidAccessToken().then((token) => {
+      if (!active) return;
+      setAuthState(token ? "user" : "guest");
+      if (!token) {
+        setNeedsLogin(true);
+        setStep("login");
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
     emailValueRef.current = address.email;
@@ -254,7 +283,7 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
     return () => {
       active = false;
     };
-  }, []);
+  }, [authState]);
 
   useEffect(() => {
     let active = true;
@@ -446,7 +475,7 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
     return () => {
       active = false;
     };
-  }, []);
+  }, [authState]);
 
   const runLocationLookup = (focusEmailIfEmpty: boolean) => {
     if (!navigator.geolocation) {
@@ -586,7 +615,7 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
     return () => {
       active = false;
     };
-  }, []);
+  }, [authState]);
 
   const handleSelectSavedAddress = (saved: SavedAddressRecord) => {
     setSelectedAddressId(saved.id);
@@ -747,7 +776,7 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
     onOrderComplete?.(serverOrderNumber, source);
   };
 
-  const sendCheckoutOtp = async () => {
+  const sendCheckoutOtp = async (mobile = address.mobile.trim()) => {
     setOtpSending(true);
     setOrderError("");
     setOtpNotice("");
@@ -755,7 +784,7 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
       const res = await fetch(`${AUTH_API_BASE_URL}/send-otp/`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ mobile: address.mobile.trim() }),
+        body: JSON.stringify({ mobile }),
       });
       const data: unknown = await res.json();
       if (!res.ok) {
@@ -765,7 +794,7 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
         throw new Error(msg);
       }
       setOtpStep(true);
-      setOtpNotice(`OTP sent to +91 ${address.mobile.trim()}. Enter 6-digit code to verify & place order.`);
+      setOtpNotice(`OTP sent to +91 ${mobile}. Enter the 6-digit code to continue.`);
     } catch (err) {
       setOrderError(err instanceof Error ? err.message : "Unable to send OTP.");
     } finally {
@@ -773,38 +802,67 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
     }
   };
 
-  const handleVerifyOtpAndPlaceOrder = async () => {
+  /** Verifies the code, stores the tokens and returns the access token. */
+  const verifyOtp = async (mobile: string): Promise<string> => {
     const cleanOtp = otpCode.replace(/\D/g, "");
-    if (!/^\d{6}$/.test(cleanOtp)) {
-      setOrderError("Please enter the 6-digit OTP.");
+    if (!/^\d{6}$/.test(cleanOtp)) throw new Error("Please enter the 6-digit OTP.");
+    const sessionKey = getClientSessionKey();
+    const verifyRes = await fetch(`${AUTH_API_BASE_URL}/verify-otp/`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        mobile,
+        otp: cleanOtp,
+        ...(sessionKey ? { session_key: sessionKey } : {}),
+      }),
+    });
+    const verifyData: unknown = await verifyRes.json();
+    if (!verifyRes.ok || typeof verifyData !== "object" || verifyData === null) {
+      const msg = typeof verifyData === "object" && verifyData !== null && "message" in verifyData
+        ? String((verifyData as Record<string, unknown>).message ?? "Invalid OTP.")
+        : "Invalid OTP.";
+      throw new Error(msg);
+    }
+    const record = verifyData as { access?: string; refresh?: string };
+    if (typeof record.access !== "string" || typeof record.refresh !== "string") {
+      throw new Error("Login verification failed. Please try again.");
+    }
+    setAuthTokens(record.access, record.refresh);
+    return record.access;
+  };
+
+  const handleVerifyOtpAndPlaceOrder = async () => {
+    setPlacingOrder(true);
+    setOrderError("");
+    try {
+      await submitOrderRequest(await verifyOtp(address.mobile.trim()));
+    } catch (err) {
+      setOrderError(err instanceof Error ? err.message : "Unable to verify OTP.");
+    } finally {
+      setPlacingOrder(false);
+    }
+  };
+
+  const handleLogin = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!/^[6-9]\d{9}$/.test(loginMobile)) {
+      setOrderError("Please enter a valid 10-digit mobile number.");
+      return;
+    }
+    if (!otpStep) {
+      await sendCheckoutOtp(loginMobile);
       return;
     }
     setPlacingOrder(true);
     setOrderError("");
     try {
-      const sessionKey = getClientSessionKey();
-      const verifyRes = await fetch(`${AUTH_API_BASE_URL}/verify-otp/`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          mobile: address.mobile.trim(),
-          otp: cleanOtp,
-          ...(sessionKey ? { session_key: sessionKey } : {}),
-        }),
-      });
-      const verifyData: unknown = await verifyRes.json();
-      if (!verifyRes.ok || typeof verifyData !== "object" || verifyData === null) {
-        const msg = typeof verifyData === "object" && verifyData !== null && "message" in verifyData
-          ? String((verifyData as Record<string, unknown>).message ?? "Invalid OTP.")
-          : "Invalid OTP.";
-        throw new Error(msg);
-      }
-      const record = verifyData as { access?: string; refresh?: string };
-      if (typeof record.access !== "string" || typeof record.refresh !== "string") {
-        throw new Error("Login verification failed. Please try again.");
-      }
-      setAuthTokens(record.access, record.refresh);
-      await submitOrderRequest(record.access);
+      await verifyOtp(loginMobile);
+      setAddress((current) => ({ ...current, mobile: current.mobile || loginMobile }));
+      setAuthState("user");
+      setOtpStep(false);
+      setOtpCode("");
+      setOtpNotice("");
+      setStep("address");
     } catch (err) {
       setOrderError(err instanceof Error ? err.message : "Unable to verify OTP.");
     } finally {
@@ -852,11 +910,16 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
           </div>
           {step !== "confirmed" && (
             <ol className={styles.steps} aria-label="Checkout progress">
-              <li className={step === "address" ? styles.activeStep : styles.doneStep}>
-                <span>1</span> Address
+              {needsLogin && (
+                <li className={step === "login" ? styles.activeStep : styles.doneStep}>
+                  <span>1</span> Login
+                </li>
+              )}
+              <li className={step === "address" ? styles.activeStep : step === "payment" ? styles.doneStep : ""}>
+                <span>{needsLogin ? 2 : 1}</span> Address
               </li>
               <li className={step === "payment" ? styles.activeStep : ""}>
-                <span>2</span> Payment
+                <span>{needsLogin ? 3 : 2}</span> Payment
               </li>
             </ol>
           )}
@@ -924,9 +987,56 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
             </div>
           </div>
         ) : (
-          <div className={styles.body}>
+          <div className={styles.body} data-step={step}>
             <section className={styles.mainCol}>
-              {step === "address" ? (
+              {authState === "checking" ? (
+                <p className={styles.pinNote} role="status">Checking your account…</p>
+              ) : step === "login" ? (
+                <form className={styles.form} onSubmit={handleLogin} noValidate>
+                  <div className={styles.deliveryHead}>
+                    <h3>Log in to continue</h3>
+                  </div>
+                  <p className={styles.pinNote}>Use your mobile number to see saved addresses, wallet and order history.</p>
+                  <label>
+                    <span>Mobile number *</span>
+                    <input
+                      type="tel"
+                      autoComplete="tel-national"
+                      inputMode="numeric"
+                      maxLength={10}
+                      value={loginMobile}
+                      onChange={(e) => {
+                        setLoginMobile(e.target.value.replace(/\D/g, "").slice(0, 10));
+                        setOtpStep(false);
+                        setOtpCode("");
+                        setOrderError("");
+                      }}
+                      placeholder="10-digit mobile"
+                    />
+                  </label>
+                  {otpStep && (
+                    <>
+                      <p className={styles.pinSuccess} role="status">{otpNotice}</p>
+                      <label>
+                        <span>OTP *</span>
+                        <input
+                          type="text"
+                          inputMode="numeric"
+                          autoComplete="one-time-code"
+                          maxLength={6}
+                          value={otpCode}
+                          onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                          placeholder="Enter 6-digit OTP"
+                        />
+                      </label>
+                    </>
+                  )}
+                  {orderError && <p className={styles.error} role="alert">{orderError}</p>}
+                  <button type="submit" className={styles.primaryBtn} disabled={otpSending || placingOrder}>
+                    {otpSending ? "Sending OTP…" : placingOrder ? "Verifying…" : otpStep ? "Verify & continue" : "Send OTP"}
+                  </button>
+                </form>
+              ) : step === "address" ? (
                 <form className={styles.form} onSubmit={handleContinueToPayment} autoComplete="on" noValidate>
                   <div className={styles.deliveryHead}>
                     <h3>Delivery details</h3>
@@ -1166,6 +1276,10 @@ export function CheckoutModal({ initialItems, source, onClose, onOrderComplete }
                         placeholder="example@upi"
                       />
                     </label>
+                  )}
+
+                  {(paymentMethod === "credit_card" || paymentMethod === "debit_card") && (
+                    <p className={styles.pinNote}>Card details are entered on the secure payment page once the gateway is connected.</p>
                   )}
 
                   <p className={styles.staticNotice}>

@@ -1031,3 +1031,8 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* phone and tablet: login is a screen of its own, the summary follows it */
+@media (max-width: 1050px) {
+  .body[data-step="login"] .summaryCol { display: none; }
+}

@@ -372,3 +372,9 @@
     margin: 0 16px 16px;
   }
 }
+
+/* tablet: the account side bar narrows the page, so the status moves under the product */
+@media (min-width: 761px) and (max-width: 1050px) {
+  .cardMain { grid-template-columns: minmax(0, 1fr) auto; }
+  .statusCol { grid-column: 1 / -1; }
+}

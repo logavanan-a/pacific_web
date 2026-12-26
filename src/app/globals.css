@@ -565,57 +565,6 @@ html.locked, html.locked body { overflow: hidden; }
   .pv-frame { height: auto; width: 62vw; justify-self: center; }
   .pv .nav { display: none; }
   .pv .thumbs { bottom: 16px; }
-  .try-side {
-    position: absolute;
-    top: auto;
-    transform: none;
-    width: auto;
-    background: none;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .try-left {
-    left: 16px;
-    right: 16px;
-    top: 86px;
-    padding: 0;
-    background: none;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    text-align: center;
-  }
-  .try-left .kick { margin: 0 0 4px; font-size: 11px; }
-  .try-left p:last-child { display: none; }
-  .try-left h2 { font-size: 24px; line-height: 1.1; margin: 0; }
-  .try-right {
-    left: 14px;
-    right: 14px;
-    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
-    padding: 10px 8px;
-    background: none;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "name btn"
-      "colour btn"
-      "price btn";
-    align-items: center;
-    gap: 2px 14px;
-  }
-  .try-right .crumb,
-  .try-right .kick { display: none !important; }
-  .try-name { grid-area: name; font-size: 15px; font-weight: 700; margin: 0; line-height: 1.25; }
-  .try-colour { grid-area: colour; font-size: 12.5px; gap: 6px; margin: 0; color: #5e5a54; }
-  .try-colour i { width: 12px; height: 12px; }
-  .try-price { grid-area: price; margin: 3px 0 0; font-size: 16px; font-weight: 700; color: #121212; }
-  .try-right .btn { grid-area: btn; align-self: center; padding: 12px 20px; font-size: 13px; white-space: nowrap; }
-  .try-dots { display: none; }
-  .try-frame { height: 42vh; }
   .g-intro { width: 78vw; } .g-card { width: 70vw; } .g-end { width: 50vw; }
   .reviews { padding: 80px 18px 100px; }
   .r-head { margin-bottom: 36px; }
@@ -803,6 +752,9 @@ html[data-search-open] .top { z-index: 300; }
   }
   .top.is-compact .header-main { max-height: 0; padding-block: 0; opacity: 0; pointer-events: none; }
   .top.is-compact .header-compact { max-height: 72px; padding-block: 12px; opacity: 1; visibility: visible; transition-delay: 0s; }
+  .header-compact .icon-button, .header-compact .bag { display: grid; place-items: center; flex: none; width: 30px; height: 36px; color: var(--ink); }
+  .header-compact .icon-button svg, .header-compact .bag svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+  .header-compact .wishlist[aria-pressed="true"] svg { fill: #c52f3b; stroke: #c52f3b; }
   .hc-back { display: grid; place-items: center; flex: none; width: 36px; height: 36px; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
   .hc-back svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .hc-field { flex: 1; min-width: 0; display: flex; align-items: center; justify-content: space-between; gap: 8px; height: 46px; padding: 0 14px; border: 0; border-radius: 12px; background: #f1eeee; color: #8c8780; font: 16px var(--sans); text-align: left; cursor: text; }
@@ -867,25 +819,6 @@ html[data-search-open] .top { z-index: 300; }
   .switch .thumbs::-webkit-scrollbar { display: none; }
   .switch .thumbs button { width: 34px; height: 42px; flex: 0 0 34px; border-radius: 8px; }
 
-  /* TryOnSection (Pick your own colour) — clean laptop-style background, no frosted boxes */
-  .try-frame { height: min(68svh, 660px); }
-  .try-side {
-    width: min(230px, 27vw);
-    padding: 0;
-    background: none;
-    box-shadow: none;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-  .social-rail { right: 12px; gap: 8px; }
-  .social-button { width: 40px; height: 40px; border-width: 2px; }
-  .try-left { left: 20px; }
-  .try-left h2 { font-size: clamp(22px, 3vw, 30px); margin-bottom: 10px; }
-  .try-left p:last-child { font-size: 13px; line-height: 1.45; }
-  .try-right { right: 20px; }
-  .try-name { font-size: 18px; }
-  .try-price { font-size: 22px; }
-
   /* DropGallery (Field notes) — bold full-height tablet 4:5 cards */
   .g-track { min-height: 100svh; height: 100svh; padding: 4.75rem 4vw 5.5rem; gap: 1.75rem; align-items: center; }
   .g-intro { width: 38vw; }
@@ -915,9 +848,9 @@ html[data-search-open] .top { z-index: 300; }
   .r-card blockquote { font-size: clamp(18px, 2.2vw, 24px); }
 }
 
-/* ---- phones: no floating social rail (the app has none); the links sit in the footer instead ---- */
+/* ---- phones and tablets: no floating social rail over the content; the links sit in the footer instead ---- */
 .foot-social { display: none; }
-@media (max-width: 760px) {
+@media (max-width: 1050px) {
   .social-rail { display: none; }
   .foot-social { display: grid; gap: 10px; margin-top: 22px; }
   .foot-social b { color: var(--ink); font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
@@ -932,4 +865,108 @@ html[data-search-open] .top { z-index: 300; }
   .foot-social-row .social-button[data-platform="x"] svg { fill: currentColor; stroke: none; }
   .foot-social-row .social-button[data-platform="youtube"] svg rect { fill: currentColor; stroke: none; }
   .foot-social-row .social-button { position: static; width: 38px; height: 38px; padding: 8px; border-width: 1.5px; }
+}
+
+/* ---- tablet and phone: the colour story stacks heading / photo / price, so no text sits on the photo ---- */
+@media (max-width: 1050px) {
+  .try-side {
+    position: absolute;
+    top: auto;
+    transform: none;
+    width: auto;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .try-left {
+    left: 16px;
+    right: 16px;
+    top: 86px;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    text-align: center;
+  }
+  .try-left .kick { margin: 0 0 4px; font-size: 11px; }
+  .try-left p:last-child { display: none; }
+  .try-left h2 { font-size: 24px; line-height: 1.1; margin: 0; }
+  .try-right {
+    left: 14px;
+    right: 14px;
+    bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+    padding: 10px 8px;
+    background: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "name btn"
+      "colour btn"
+      "price btn";
+    align-items: center;
+    gap: 2px 14px;
+  }
+  .try-right .crumb,
+  .try-right .kick { display: none !important; }
+  .try-name { grid-area: name; font-size: 15px; font-weight: 700; margin: 0; line-height: 1.25; }
+  .try-colour { grid-area: colour; font-size: 12.5px; gap: 6px; margin: 0; color: #5e5a54; }
+  .try-colour i { width: 12px; height: 12px; }
+  .try-price { grid-area: price; margin: 3px 0 0; font-size: 16px; font-weight: 700; color: #121212; }
+  .try-right .btn { grid-area: btn; align-self: center; padding: 12px 20px; font-size: 13px; white-space: nowrap; }
+  .try-dots { display: none; }
+  .try-frame { height: 42vh; }
+}
+@media (min-width: 761px) and (max-width: 1050px) {
+  .try-left { top: 92px; }
+  .try-left h2 { font-size: 34px; }
+  .try-frame { height: min(54svh, 660px); }
+  .try-right { left: max(28px, calc(50% - 290px)); right: max(28px, calc(50% - 290px)); }
+  .try-name { font-size: 19px; }
+  .try-price { font-size: 22px; }
+}
+
+/* ---- tablet and phone: one box model for every section, and room for product names ---- */
+@media (max-width: 1050px) {
+  :root { --pad-x: clamp(16px, 4vw, 32px); --pad-y: clamp(44px, 7vw, 68px); --aos-distance: 22px; }
+  .shop, .reviews, .lookbook { padding: var(--pad-y) var(--pad-x); }
+  .shop-head { margin-bottom: 24px; gap: 16px; }
+  .filters { margin-inline: calc(var(--pad-x) * -1); padding-inline: var(--pad-x); max-width: 100vw; }
+  .meta { flex-direction: column; gap: 4px; margin-top: 10px; font-size: 14px; line-height: 1.35; }
+  .meta > :first-child { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 2.7em; }
+  .meta .price-stack, .meta > :last-child { font-weight: 600; }
+  .r-head { margin-bottom: 28px; }
+  .r-stack { gap: 7vh; padding-bottom: 0; }
+  /* touch has no hover: answer the finger instead */
+  .pic, .lb-frame, .r-card img, .btn, .filters button { -webkit-tap-highlight-color: transparent; }
+  .grid .item:active .pic { transform: scale(.975); }
+  .btn:active, .filters button:active, .load-more-btn:active { scale: .96; }
+  .btn, .filters button { transition: scale .25s var(--ease-out-expo), background .3s, color .3s; }
+}
+
+/* ---- tablet: lookbook in two even columns, hours sitting above their photo ---- */
+@media (min-width: 761px) and (max-width: 1050px) {
+  .lb-head { margin-bottom: 40px; }
+  .lb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 20px; row-gap: 44px; }
+  .lb-item.n1, .lb-item.n2, .lb-item.n4, .lb-item.n5 { grid-column: auto; margin-top: 0; }
+  .lb-item.n3, .lb-item.n6 { grid-column: 1 / -1; margin-top: 0; }
+  .lb-item.n2 .lb-frame, .lb-item.n4 .lb-frame { aspect-ratio: 4 / 5; }
+  .lb-time, .n1 .lb-time, .n2 .lb-time, .n3 .lb-time, .n4 .lb-time, .n5 .lb-time, .n6 .lb-time { position: relative; display: block; top: auto; left: auto; right: auto; margin-bottom: 6px; font-size: 48px; -webkit-text-stroke: 1.2px var(--ink); }
+  .tag-a { left: 8%; top: 24vh; z-index: 30; }
+  .tag-b { right: 8%; top: 23vh; z-index: 30; }
+}
+
+/* ---- tablet and phone: home cards read like "Similar products": code, one-line name, price under it ---- */
+.p-code { display: none; }
+@media (max-width: 1050px) {
+  .p-code { display: block; margin: 12px 2px 0; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #6b7280; }
+  .grid .meta, .g-meta { flex-direction: column; align-items: flex-start; gap: 4px; margin: 4px 2px 0; font-size: 13.5px; }
+  .grid .meta > :first-child, .g-meta b { display: block; width: 100%; min-height: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .grid .meta b { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .grid .meta .price-stack, .g-meta .price-stack { font-weight: 700; }
+  .grid .sub, .g-sub { display: none; }
 }
